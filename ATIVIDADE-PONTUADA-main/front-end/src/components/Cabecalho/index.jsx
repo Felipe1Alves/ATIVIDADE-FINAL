@@ -7,8 +7,10 @@ export default function Cabecalho() {
       <header>
         <Link className='site-brand' to='/'>Gestão SENAI</Link>
         <nav>
+          <NavLink to='/cadastrar'>Cadastrar Usuários</NavLink>
+          <NavLink to='/cadastrar-produtos'>Cadastrar Produtos</NavLink>
           <NavLink to='/lista-usuarios'>Usuários</NavLink>
-          <NavLink to='/cadastrar'>Cadastrar</NavLink>
+          <NavLink to='/lista-produtos'>Produtos</NavLink>
         </nav>
       </header>
     </div>
