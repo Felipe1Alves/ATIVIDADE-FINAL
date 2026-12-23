@@ -6,7 +6,7 @@ export default function CadastrarClientePage () {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [CPF, setCPF] = useState('')
-  const [endereço, setEndereço] = useState('')
+  const [endereco, setEndereco] = useState('')
   const [mensagem, setMensagem] = useState('')
   const [erro, setErro] = useState('')
 
@@ -16,11 +16,11 @@ export default function CadastrarClientePage () {
     setErro('')
 
     try {
-      await api.post('/clientes', { nome, email, CPF, endereço })
+      await api.post('/clientes', { nome, email, CPF, endereco })
       setNome('')
       setEmail('')
       setCPF('')
-      setEndereço('')
+      setEndereco('')
       setMensagem('Cliente cadastrado com sucesso.')
     } catch (error) {
       console.error('Erro ao cadastrar cliente:', error)
@@ -69,14 +69,15 @@ export default function CadastrarClientePage () {
           value={CPF}
         />
 
-        <label htmlFor='endereço'>Endereço</label>
+        <label htmlFor='endereco'>Endereco</label>
         <input
           autoComplete='address'
-          id='endereço'
-          onChange={event => setEndereço(event.target.value)}
+          id='endereco'
+          onChange={event => setEndereco(event.target.value)}
           placeholder='Ex.: Rua Exemplo, 123'
           required
-          value={endereço}
+          type= 'text'
+          value={endereco}
         />
          
        

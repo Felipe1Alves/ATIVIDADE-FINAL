@@ -23,6 +23,14 @@ const Produtos = sequelize.define('Produtos', {
     lote: { type: DataTypes.STRING, allowNull: false }
 })
 
+const Clientes = sequelize.define('Clientes', {
+    nome: { type: DataTypes.STRING, allowNull: false },
+    email: { type: DataTypes.STRING, allowNull: false },
+    CPF: { type: DataTypes.STRING, allowNull: false }
+    endereco : { type: DataTypes.STRING, allowNull: false }
+})
+
+
 // CONFIGURAÇÕES PARA RODAR A API.
 const api = express()
 api.use(cors())
@@ -37,6 +45,16 @@ api.post('/usuarios', async (req, res) => {
         res.status(201).json({ mensagem: 'Usuário cadastrado com sucessso!' })
     } catch (erro) {
         res.status(400).json({ mensagem: 'Erro ao cadastrar usuário.' })
+    }
+})
+
+api.post('/clientes', async (req, res) => {
+    try {
+        const { nome, email, CPF, endereco} = req.body
+        await Clientes.create({ nome, email, CPF, endereco })
+        res.status(201).json({ mensagem: 'Cliente cadastrado com sucessso!' })
+    } catch (erro) {
+        res.status(400).json({ mensagem: 'Erro ao cadastrar cliente.' })
     }
 })
 
@@ -58,6 +76,15 @@ api.get('/usuarios', async (req, res) => {
         res.json(todosOsUsuarios)
     } catch (erro) {
         res.status(500).json({ mensagem: 'Erro ao buscar usuarios.' })
+    }
+})
+
+api.get('/clientes', async (req, res) => {
+    try {
+        const todosOsClientes = await Clientes.findAll()
+        res.json(todosOsClientes)
+    } catch (erro) {
+        res.status(500).json({ mensagem: 'Erro ao buscar clientes.' })
     }
 })
 
