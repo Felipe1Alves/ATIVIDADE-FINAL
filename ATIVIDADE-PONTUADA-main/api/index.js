@@ -26,8 +26,8 @@ const Produtos = sequelize.define('Produtos', {
 const Clientes = sequelize.define('Clientes', {
     nome: { type: DataTypes.STRING, allowNull: false },
     email: { type: DataTypes.STRING, allowNull: false },
-    CPF: { type: DataTypes.STRING, allowNull: false }
-    endereco : { type: DataTypes.STRING, allowNull: false }
+    CPF: { type: DataTypes.STRING, allowNull: false },
+    endereco: { type: DataTypes.STRING, allowNull: false }
 })
 
 
