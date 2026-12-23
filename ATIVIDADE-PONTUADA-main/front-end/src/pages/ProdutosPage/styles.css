@@ -113,12 +113,44 @@
   white-space: nowrap;
 }
 
+.produto-info {
+  flex: 1;
+}
+
+.produto-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 20px);
+  margin-left: auto;
+}
+
+.produto-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.produto-label {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.produto-value {
+  overflow-wrap: anywhere;
+  color: var(--color-navy);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .usuarios-list:empty::after {
   padding: 32px 20px;
   border: 1px dashed var(--color-border);
   border-radius: 16px;
   color: var(--color-muted);
-  content: "Nenhum usuário cadastrado.";
+  content: "Nenhum produto cadastrado.";
   text-align: center;
 }
 
@@ -141,7 +173,7 @@
     padding: 15px;
   }
 
-  .usuario-telefone {
+  .produto-details {
     width: 100%;
     margin-left: 58px;
   }

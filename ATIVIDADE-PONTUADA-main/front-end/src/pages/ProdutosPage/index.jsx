@@ -30,20 +30,27 @@ export default function ProdutosPage() {
       </div>
       <ul className='usuarios-list'>
           {produtos.map(produto => (
-            <li className='usuario-card' key={produto.id}>
+            <li className='usuario-card produto-card' key={produto.id}>
               <span className='usuario-avatar' aria-hidden='true'>
                 {produto.nome?.charAt(0).toUpperCase()}
               </span>
-              <div className='usuario-info'>
+              <div className='usuario-info produto-info'>
                 <strong>{produto.nome}</strong>
-                <a href={`mailto:${produto.quantidade}`}>{produto.quantidade}</a>
               </div>
-              <a className='usuario-telefone' href={`tel:${produto.preco_unitario?.replace(/[^\d+]/g, '')}`}>
-                {produto.preco_unitario}
-              </a>
-              <a className='usuario-telefone' href={`tel:${produto.lote?.replace(/[^\d+]/g, '')}`}>
-                {produto.lote}
-              </a>
+              <div className='produto-details'>
+                <div className='produto-field'>
+                  <span className='produto-label'>Qtd.</span>
+                  <span className='produto-value'>{produto.quantidade}</span>
+                </div>
+                <div className='produto-field'>
+                  <span className='produto-label'>Valor</span>
+                  <span className='produto-value'>{produto.preco_unitario}</span>
+                </div>
+                <div className='produto-field'>
+                  <span className='produto-label'>Lote</span>
+                  <span className='produto-value'>{produto.lote}</span>
+                </div>
+              </div>
             </li>
           ))}
       </ul>
